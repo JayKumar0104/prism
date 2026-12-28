@@ -1,0 +1,80 @@
+.hs{display:grid;grid-template-columns:226px minmax(0,1fr) 196px;grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"ask ask ask" "chip view make" "tries view make";gap:8px 18px;padding:10px 20px 14px;align-content:center;justify-content:center;max-width:none}
+.ask{grid-area:ask;margin:0;font-size:22px;font-weight:700;line-height:1.25;text-align:center}
+.view{grid-area:view;justify-self:center;width:min(100%,calc((100vh - 232px)*1.5));min-width:420px}
+.view canvas{display:block;width:100%;aspect-ratio:3/2;border-radius:14px;background:#0C1220;touch-action:none;cursor:crosshair;box-shadow:0 6px 22px rgba(20,34,48,.28);user-select:none;-webkit-user-select:none}
+.make{grid-area:make;display:flex;flex-direction:column;gap:12px}
+.make .set,.make .set label{flex:1}.make .set label span{justify-content:center}
+.make .seg,.make .set{width:100%}.make .seg{gap:0}
+.metal b{font-size:16px;display:block;margin-bottom:4px}
+.bar{height:22px;border-radius:6px;background:#AFC0CA;overflow:hidden;box-shadow:inset 0 1px 3px rgba(20,34,48,.3)}
+.bar i{display:block;height:100%;width:100%;transform-origin:0 0;background:linear-gradient(#F6F8FA,#C3CCD3 45%,#98A4AE);border-right:2px solid #7C8892}
+.bar.nope{animation:nope .3s}
+@keyframes nope{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.shapes{display:grid;gap:8px}
+.shape{display:flex;align-items:center;gap:10px;min-height:58px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-weight:700;font-size:16px;line-height:1.15;text-align:left;cursor:pointer;touch-action:manipulation}
+.shape:hover{background:#F1F3F2}
+.shape canvas{width:60px;height:44px;flex:none;border-radius:5px;background:#0C1220}
+.chip{grid-area:chip;display:flex;flex-direction:column;gap:10px}
+.job canvas{display:block;width:100%;aspect-ratio:10/6;border-radius:10px;background:#0C1220}
+.speed{margin:0;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.speed span{font-weight:700;font-size:16px}
+.speed b{font-size:36px;line-height:1;font-variant-numeric:tabular-nums}
+.thermo{position:relative;margin-top:8px;padding-bottom:20px}
+.thermo span{font-size:15px;font-weight:700}
+.tube{position:relative;height:18px;margin-top:3px;border-radius:9px;background:#fff;box-shadow:inset 0 0 0 1px #9DB0BB;}
+.tube i{position:absolute;left:3px;top:3px;bottom:3px;width:calc(100% - 6px);border-radius:6px;transform-origin:0 0;clip-path:inset(0 100% 0 0 round 6px)}
+.tube em{position:absolute;left:80%;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--hot)}
+.thermo .lim{position:absolute;left:80%;bottom:-4px;transform:translateX(-50%);color:#A92A1C;white-space:nowrap}
+.tries{grid-area:tries;align-self:start}
+.hs h2{font-size:16px;line-height:1.2;margin:0 0 6px}
+#tries{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.try{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:4px 4px 3px;cursor:pointer;text-align:left;touch-action:manipulation;line-height:1.1;align-self:start}
+.try:hover{background:#F1F3F2}
+.try canvas{display:block;width:100%;aspect-ratio:96/52;border-radius:6px;background:#0C1220}
+.try b{font-size:18px;padding:0 0 0 2px}
+.try span{font-size:14px;letter-spacing:-.01em;color:var(--soft)}
+.dock .seg label span{padding:0 13px}
+.go{min-width:178px}
+.about{padding-top:4px;padding-bottom:6px}
+@media(max-width:1020px) and (min-width:641px){.hs{grid-template-columns:200px minmax(0,1fr);grid-template-areas:"ask ask" "view view" "chip make" "tries make"}.view{width:100%}.shapes{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+ .hs{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"ask" "view" "make" "chip" "tries";gap:8px;padding:8px 12px 10px;align-content:start}
+ .ask{font-size:17px}
+ .view{width:calc(100% + 24px);margin:0 -12px;min-width:0}.view canvas{border-radius:0}
+ .make{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center}
+ .make .set label span{padding:0 13px}
+ .metal b{font-size:15px;margin-bottom:2px}.bar{height:16px}
+ .shapes{grid-column:1/-1;grid-template-columns:repeat(4,1fr);gap:6px}
+ .shape{flex-direction:column;justify-content:flex-start;gap:4px;padding:4px 2px;font-size:14px;text-align:center;line-height:1.05}
+ .shape canvas{width:calc(100% - 4px);height:34px}
+ .chip{flex-direction:row;gap:14px;align-items:center}.job{flex:0 0 124px}.meters{flex:1}.speed b{font-size:30px}
+ .thermo{margin-top:4px;padding-bottom:16px}
+ .thermo span{font-size:14px}
+ #tries{grid-template-columns:repeat(4,1fr);gap:6px}.hs h2{font-size:15px;margin:0 0 4px}
+ .dock{padding-top:8px;padding-bottom:10px;gap:8px 10px}.dock .say{flex-basis:100%;min-height:2.6em}.dock .say strong{font-size:18px}.dock .say span{font-size:16px;line-height:1.25}
+ .dock .seg{gap:6px;flex-wrap:nowrap}.dock .seg label span{padding:0 10px}.dock #paste{margin-right:auto}
+ .btn.go{flex:1 1 100%;order:-1}
+ .job h2{display:none}
+}
+@media(max-width:374px){.dock .seg legend{font-size:14px}.dock .seg label span{padding:0 7px}}
+@media(prefers-reduced-motion:reduce){.bar.nope{animation:none}}
+.guided .ask{display:none}@media(min-width:1021px){.guided .view{min-width:360px;width:min(100%,calc((100vh - 200px - var(--gh,0px))*1.5))}}
+@media(min-width:821px) and (max-height:860px){.dock{position:sticky;bottom:0;z-index:5}.guided #tries canvas{height:44px;object-fit:cover}.guided #job{max-height:84px}}
+
+/* step 4: the slider and its graph take the place of the shape buttons */
+.count,.zoom{display:none}
+.counting .count{display:block}.counting #tool,.counting .metal,.counting .shapes{display:none}
+.count label{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:16px}.count label b{font-size:28px;line-height:1}
+.count input{width:100%;height:44px;margin:0;accent-color:var(--focus);cursor:pointer;touch-action:pan-y}
+#graph{display:block;width:100%;height:200px;background:#fff;border-radius:10px}
+#sides{margin:6px 0 0;font-size:15px;color:var(--soft)}
+#best{border-color:var(--focus)}#best[hidden]{display:none}
+/* step 6: the close-up takes the place of the chip's picture */
+.closeup .job{display:none}.closeup .zoom{display:block}.zoom canvas{display:block;width:100%;height:150px;border-radius:10px}
+.math .cross{display:grid;grid-template-columns:repeat(3,44px);gap:4px;margin:8px 0}.math .cross i{font-style:normal;font-weight:700;height:40px;display:grid;place-items:center;background:#F6B45A;border-radius:6px}.math .cross i:nth-child(1){grid-column:2}.math .cross i:nth-child(2){grid-column:1;background:#F0894A}.math .cross .mid{outline:3px solid var(--ink)}.math .cross i:nth-child(5){grid-column:2}
+.math .eq{font-size:26px;font-family:Georgia,serif;color:var(--ink)}
+@media(max-width:640px){.counting .make{grid-template-columns:1fr}#graph{height:160px}.closeup .chip{flex-wrap:wrap}.zoom{flex:1 1 100%}.zoom canvas{height:130px}.shapes{grid-template-columns:repeat(auto-fit,minmax(58px,1fr))}}
+
+/* One thing at a time: the first screen shows everything, then a control stays hidden until the step that uses it, as long as it's still at its normal setting. Hide steps shows everything. */
+html[data-step="1"]:has(#tool label:first-of-type input:checked) #tool,html[data-step="1"]:has(#tool label:first-of-type input:checked) .metal,html[data-step="2"]:has(#tool label:first-of-type input:checked) #tool,html[data-step="2"]:has(#tool label:first-of-type input:checked) .metal,html[data-step="3"]:has(#tool label:first-of-type input:checked) #tool,html[data-step="3"]:has(#tool label:first-of-type input:checked) .metal,html[data-step="4"]:has(#tool label:first-of-type input:checked) #tool,html[data-step="4"]:has(#tool label:first-of-type input:checked) .metal{visibility:hidden}
+html[data-step="1"]:has(#paste label:first-of-type input:checked):has(#fan label:first-of-type input:checked) #paste,html[data-step="1"]:has(#paste label:first-of-type input:checked):has(#fan label:first-of-type input:checked) #fan,html[data-step="2"]:has(#paste label:first-of-type input:checked):has(#fan label:first-of-type input:checked) #paste,html[data-step="2"]:has(#paste label:first-of-type input:checked):has(#fan label:first-of-type input:checked) #fan,html[data-step="3"]:has(#paste label:first-of-type input:checked):has(#fan label:first-of-type input:checked) #paste,html[data-step="3"]:has(#paste label:first-of-type input:checked):has(#fan label:first-of-type input:checked) #fan,html[data-step="4"]:has(#paste label:first-of-type input:checked):has(#fan label:first-of-type input:checked) #paste,html[data-step="4"]:has(#paste label:first-of-type input:checked):has(#fan label:first-of-type input:checked) #fan,html[data-step="5"]:has(#paste label:first-of-type input:checked):has(#fan label:first-of-type input:checked) #paste,html[data-step="5"]:has(#paste label:first-of-type input:checked):has(#fan label:first-of-type input:checked) #fan{visibility:hidden}

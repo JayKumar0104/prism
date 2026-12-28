@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a Computer · PRISM</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../photo-layout.css">
+<link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="font-family:sans-serif;padding:24px">This lab needs JavaScript.</p></noscript>
+<template id="lab-view">
+<div style="font-family:'Atkinson Hyperlegible',system-ui,sans-serif;color:#1B1D21;min-height:100vh;display:flex;flex-direction:column;background:#FFFFFF">
+
+  <header data-hdr="1" style="background:#FFFFFF;border-bottom:1px solid #DADDDB;position:relative;z-index:100">
+    <div style="max-width:1180px;margin:0 auto;padding:6px 16px;display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap">
+      <a class="plogo" href="../index.html" style="display:flex;align-items:center;min-height:44px;text-decoration:none;color:#1B1D21;font-weight:700;font-size:17px;letter-spacing:.16em" aria-label="Back to activities">PRISM</a>
+      <span class="plogo" aria-hidden="true" style="width:1px;height:26px;background:#DADDDB"></span>
+      <div style="display:flex;flex-direction:column;line-height:1.2;min-width:0">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5B636B">Workshop 1</span>
+        <h1 style="margin:0;font-size:17px">Build a Computer</h1>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:8px;position:relative">
+        <button class="ui" aria-pressed="{{labelsOn}}" onClick="{{toggleLabels}}" style="display:flex;gap:8px;align-items:center"><span aria-hidden="true" style="width:16px;height:16px;box-sizing:border-box;border-radius:4px;border:2px solid {{lblBox.bd}};background:{{lblBox.bg}};display:flex;align-items:center;justify-content:center"><sc-if value="{{lblBox.on}}" hint-placeholder-val="{{ true }}"><svg width="10" height="10" viewBox="0 0 12 12"><path d="M2 6.5L5 9L10 3" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if></span>Labels</button>
+        <button class="ui" onClick="{{reset}}">Reset</button>
+        <sc-if value="{{showChal}}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;right:0;top:54px;width:300px;max-width:calc(100vw - 32px);background:#FFFFFF;border:1px solid #DADDDB;border-radius:12px;box-shadow:0 14px 30px rgba(20,30,40,.16);padding:18px;display:flex;flex-direction:column;gap:16px">
+            <div style="font-size:14px;color:#5B636B">Optional extension. Try them in any order.</div>
+            <sc-for list="{{chals}}" as="c" hint-placeholder-count="3">
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <span style="flex:none;width:22px;height:22px;box-sizing:border-box;border-radius:6px;border:2px solid {{c.bd}};background:{{c.bg}};display:flex;align-items:center;justify-content:center;margin-top:1px">
+                  <sc-if value="{{c.done}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5L5 9L10 3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+                </span>
+                <div>
+                  <div style="font-size:16px;font-weight:700">{{c.title}}</div>
+                  <div style="font-size:14px;line-height:1.4;color:#5B636B">{{c.hint}}</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </header>
+  <div id="guide"></div>
+
+
+  <main onPointerDown="{{matDown}}" style="flex:1;background-color:{{mat}};background-image:linear-gradient(rgba(26,58,78,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(26,58,78,.07) 1px,transparent 1px);background-size:20px 20px;padding:12px 8px 20px;user-select:none;-webkit-user-select:none">
+    <div data-stage-host="1" style="width:100%;max-width:1400px;margin:0 auto">
+      <div data-stage-wrap="1" ref="{{wrapRef}}" style="position:relative;margin:0 auto;width:{{wrapW}}px;height:{{wrapH}}px">
+        <div style="position:absolute;left:0;top:0;width:{{sw}}px;height:{{sh}}px;transform:scale({{scale}});transform-origin:0 0">
+
+          <div style="position:absolute;left:{{bx}}px;top:{{by}}px;width:488px;height:610px;z-index:1;filter:drop-shadow(0 8px 10px rgba(18,32,42,.26))">
+            <img src="{{img.board}}" alt="" draggable="false" style="position:absolute;left:{{bimg.x}}px;top:{{bimg.y}}px;width:{{bimg.w}}px;height:{{bimg.h}}px;display:block;pointer-events:none">
+            <button class="brd" aria-label="Motherboard" aria-pressed="{{brdPressed}}" onClick="{{pickBoard}}" style="left:0;top:0;width:488px;height:610px"></button>
+            <div style="position:absolute;left:{{lights.x}}px;top:{{lights.y}}px;transform:scale({{lights.s}});transform-origin:{{lights.o}};width:46px;height:88px;border-radius:6px;background:rgba(18,22,26,.88);box-shadow:0 0 0 1px rgba(255,255,255,.12)">
+              <sc-for list="{{leds}}" as="l" hint-placeholder-count="4">
+                <div style="position:absolute;left:7px;top:{{l.y}}px;width:12px;height:7px;border-radius:2px;background:{{l.bg}};box-shadow:{{l.glow}};transition:background 120ms ease"></div>
+                <div style="position:absolute;left:23px;top:{{l.ty}}px;font-family:'IBM Plex Mono',monospace;font-size:8px;line-height:10px;color:#C5D0D8">{{l.name}}</div>
+                <sc-if value="{{l.fail}}" hint-placeholder-val="{{ false }}"><div style="position:absolute;{{lights.side}}:52px;top:{{l.y}}px;transform:translateY(-9px);white-space:nowrap;background:#FFFFFF;color:#1B1D21;border-radius:99px;padding:2px 8px;font-size:{{lights.fs}}px;line-height:1.3;font-weight:700;box-shadow:0 1px 4px rgba(20,30,40,.4)">{{l.plain}}</div></sc-if>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="position:absolute;left:{{mon.x}}px;top:{{mon.y}}px;width:180px;z-index:5;transform:scale({{mon.s}});transform-origin:0 0">
+            <div style="width:180px;height:112px;box-sizing:border-box;border:7px solid #2A3036;border-radius:10px;background:{{scr.bg}};display:flex;align-items:center;justify-content:center;overflow:hidden;transition:background 500ms ease">
+              <sc-if value="{{scr.post}}" hint-placeholder-val="{{ false }}"><span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#8A97A2;animation:blink 1s steps(1) infinite">_</span></sc-if>
+              <sc-if value="{{scr.nosig}}" hint-placeholder-val="{{ false }}"><span style="font-family:'IBM Plex Mono',monospace;font-size:19px;font-weight:500;color:#B9C4CC;letter-spacing:.02em">NO SIGNAL</span></sc-if>
+              <sc-if value="{{scr.noboot}}" hint-placeholder-val="{{ false }}"><span style="font-family:'IBM Plex Mono',monospace;font-size:17px;line-height:1.25;color:#D5DCE2;padding:0 8px">No boot device found_</span></sc-if>
+              <sc-if value="{{scr.ready}}" hint-placeholder-val="{{ false }}"><span style="font-size:18px;font-weight:700;color:#1B1D21">Hello!</span></sc-if>
+            </div>
+            <div style="width:34px;height:14px;margin:0 auto;background:#2A3036"></div>
+            <div style="width:84px;height:6px;margin:0 auto;border-radius:3px;background:#2A3036"></div>
+          </div>
+          <button class="pwr" aria-label="{{pw.label}}" onClick="{{togglePower}}" style="position:absolute;left:{{pw.x}}px;top:{{pw.y}}px;width:{{pw.s}}px;height:{{pw.s}}px;border-radius:50%;border:3px solid {{pw.ring}};background:#FFFFFF;box-shadow:0 4px 0 #8FA2AD,0 8px 12px rgba(18,32,42,.22);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;z-index:5;transition:border-color 200ms ease;touch-action:manipulation">
+            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="{{pw.icon}}" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"></path><path d="M6.4 6.6a8 8 0 1 0 11.2 0"></path></svg>
+          </button>
+          <div aria-hidden="true" style="position:absolute;left:{{pw.x}}px;top:{{pw.ly}}px;width:{{pw.s}}px;display:flex;justify-content:center;white-space:nowrap;font-size:22px;font-weight:700;color:#33424C;z-index:5">Power</div>
+
+          <div style="position:absolute;left:0;top:0;width:{{gpu.w}}px;height:{{gpu.h}}px;transform:{{gpu.tf}};transform-origin:{{gpu.ox}}px {{gpu.oy}}px;transition:{{gpu.tr}};filter:{{gpu.sh}};z-index:{{gpu.z}};pointer-events:none">
+            <div style="position:absolute;left:0;top:0;width:{{gpu.w}}px;height:{{gpu.h}}px;transform:{{gpu.faceTf}};transform-origin:50% 100%;opacity:{{gpu.faceOp}};transition:transform 380ms cubic-bezier(.4,0,.6,1),opacity 220ms ease 140ms;animation:{{gpu.anim}}">
+              <img src="{{img.gpuFace}}" alt="" draggable="false" style="display:block;width:100%;height:100%;pointer-events:none">
+            </div>
+            <div style="position:absolute;left:{{gpu.ex}}px;top:{{gpu.ey}}px;width:{{gpu.ew}}px;height:{{gpu.eh}}px;transform:{{gpu.edgeTf}};transform-origin:50% 0%;opacity:{{gpu.edgeOp}};transition:transform 300ms cubic-bezier(.2,.9,.3,1.1) 200ms,opacity 160ms ease 200ms">
+              <img src="{{img.gpuEdge}}" alt="" draggable="false" style="display:block;width:100%;height:100%;pointer-events:none">
+            </div>
+            <button class="hit" aria-label="{{gpu.label}}" aria-pressed="{{gpu.pressed}}" onPointerDown="{{gpu.down}}" onClick="{{gpu.click}}" onKeyDown="{{gpu.key}}" style="left:{{gpu.hx}}px;top:{{gpu.hy}}px;width:{{gpu.hw}}px;height:{{gpu.hh}}px;pointer-events:auto"></button>
+          </div>
+
+          <div style="position:absolute;left:0;top:0;width:{{ssd.w}}px;height:{{ssd.h}}px;transform:{{ssd.tf}};transform-origin:{{ssd.ox}}px {{ssd.oy}}px;transition:{{ssd.tr}};filter:{{ssd.sh}};z-index:{{ssd.z}};pointer-events:none">
+            <div style="position:absolute;left:0;top:0;width:{{ssd.w}}px;height:{{ssd.h}}px;transform-origin:100% 50%;animation:{{ssd.anim}}">
+              <img src="{{img.ssd}}" alt="" draggable="false" style="display:block;width:100%;height:100%;pointer-events:none">
+            </div>
+            <button class="hit" aria-label="{{ssd.label}}" aria-pressed="{{ssd.pressed}}" onPointerDown="{{ssd.down}}" onClick="{{ssd.click}}" onKeyDown="{{ssd.key}}" style="left:{{ssd.hx}}px;top:{{ssd.hy}}px;width:{{ssd.hw}}px;height:{{ssd.hh}}px;pointer-events:auto"></button>
+          </div>
+
+          <div style="position:absolute;left:0;top:0;width:{{cpu.w}}px;height:{{cpu.h}}px;transform:{{cpu.tf}};transform-origin:{{cpu.ox}}px {{cpu.oy}}px;transition:{{cpu.tr}};filter:{{cpu.sh}};z-index:{{cpu.z}};pointer-events:none">
+            <div style="position:absolute;left:0;top:0;width:{{cpu.w}}px;height:{{cpu.h}}px;animation:{{cpu.anim}}">
+              <img src="{{img.cpu}}" alt="" draggable="false" style="display:block;width:100%;height:100%;pointer-events:none">
+              <div aria-hidden="true" style="position:absolute;left:2px;top:61px;width:0;height:0;border-left:12px solid #FFD43B;border-top:12px solid transparent;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.9));opacity:{{cpu.keyOp}};transition:opacity 200ms ease"></div>
+            </div>
+            <button class="hit" aria-label="{{cpu.label}}" aria-pressed="{{cpu.pressed}}" onPointerDown="{{cpu.down}}" onClick="{{cpu.click}}" onKeyDown="{{cpu.key}}" style="left:{{cpu.hx}}px;top:{{cpu.hy}}px;width:{{cpu.hw}}px;height:{{cpu.hh}}px;pointer-events:auto"></button>
+          </div>
+
+          <div style="position:absolute;left:0;top:0;width:{{ram1.w}}px;height:{{ram1.h}}px;transform:{{ram1.tf}};transform-origin:{{ram1.ox}}px {{ram1.oy}}px;transition:{{ram1.tr}};filter:{{ram1.sh}};z-index:{{ram1.z}};pointer-events:none">
+            <div style="position:absolute;left:0;top:0;width:{{ram1.w}}px;height:{{ram1.h}}px;transform:{{ram1.faceTf}};transform-origin:50% 50%;opacity:{{ram1.faceOp}};transition:transform 360ms cubic-bezier(.3,.8,.4,1) 120ms,opacity 160ms ease 260ms;animation:{{ram1.anim}}">
+              <img src="{{img.ram}}" alt="" draggable="false" style="display:block;width:100%;height:100%;pointer-events:none">
+            </div>
+            <div aria-hidden="true" style="position:absolute;left:{{ram1.sx}}px;top:0;width:7px;height:{{ram1.h}}px;border-radius:2px;background:linear-gradient(90deg,#0E1A10 0,#2E6A33 22%,#86C866 50%,#2E6A33 78%,#0E1A10 100%);box-shadow:0 0 0 1px rgba(0,0,0,.55),0 2px 3px rgba(0,0,0,.45);opacity:{{ram1.stripOp}};transition:opacity 160ms ease 260ms;pointer-events:none"></div>
+            <div aria-hidden="true" style="position:absolute;left:{{ram1.clx}}px;top:-21.5px;width:16px;height:16px;border-radius:3px;background:#9AA7B0;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 1px 2px rgba(0,0,0,.5);opacity:{{ram1.stripOp}};transition:opacity 160ms ease 320ms;pointer-events:none"></div>
+            <div aria-hidden="true" style="position:absolute;left:{{ram1.clx}}px;top:{{ram1.cby}}px;width:16px;height:12px;border-radius:3px;background:#9AA7B0;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 1px 2px rgba(0,0,0,.5);opacity:{{ram1.stripOp}};transition:opacity 160ms ease 320ms;pointer-events:none"></div>
+            <button class="hit" aria-label="{{ram1.label}}" aria-pressed="{{ram1.pressed}}" onPointerDown="{{ram1.down}}" onClick="{{ram1.click}}" onKeyDown="{{ram1.key}}" style="left:{{ram1.hx}}px;top:{{ram1.hy}}px;width:{{ram1.hw}}px;height:{{ram1.hh}}px;pointer-events:auto"></button>
+          </div>
+
+          <div style="position:absolute;left:0;top:0;width:{{ram2.w}}px;height:{{ram2.h}}px;transform:{{ram2.tf}};transform-origin:{{ram2.ox}}px {{ram2.oy}}px;transition:{{ram2.tr}};filter:{{ram2.sh}};z-index:{{ram2.z}};pointer-events:none">
+            <div style="position:absolute;left:0;top:0;width:{{ram2.w}}px;height:{{ram2.h}}px;transform:{{ram2.faceTf}};transform-origin:50% 50%;opacity:{{ram2.faceOp}};transition:transform 360ms cubic-bezier(.3,.8,.4,1) 120ms,opacity 160ms ease 260ms;animation:{{ram2.anim}}">
+              <img src="{{img.ram}}" alt="" draggable="false" style="display:block;width:100%;height:100%;pointer-events:none">
+            </div>
+            <div aria-hidden="true" style="position:absolute;left:{{ram2.sx}}px;top:0;width:7px;height:{{ram2.h}}px;border-radius:2px;background:linear-gradient(90deg,#0E1A10 0,#2E6A33 22%,#86C866 50%,#2E6A33 78%,#0E1A10 100%);box-shadow:0 0 0 1px rgba(0,0,0,.55),0 2px 3px rgba(0,0,0,.45);opacity:{{ram2.stripOp}};transition:opacity 160ms ease 260ms;pointer-events:none"></div>
+            <div aria-hidden="true" style="position:absolute;left:{{ram2.clx}}px;top:-21.5px;width:16px;height:16px;border-radius:3px;background:#9AA7B0;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 1px 2px rgba(0,0,0,.5);opacity:{{ram2.stripOp}};transition:opacity 160ms ease 320ms;pointer-events:none"></div>
+            <div aria-hidden="true" style="position:absolute;left:{{ram2.clx}}px;top:{{ram2.cby}}px;width:16px;height:12px;border-radius:3px;background:#9AA7B0;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 1px 2px rgba(0,0,0,.5);opacity:{{ram2.stripOp}};transition:opacity 160ms ease 320ms;pointer-events:none"></div>
+            <button class="hit" aria-label="{{ram2.label}}" aria-pressed="{{ram2.pressed}}" onPointerDown="{{ram2.down}}" onClick="{{ram2.click}}" onKeyDown="{{ram2.key}}" style="left:{{ram2.hx}}px;top:{{ram2.hy}}px;width:{{ram2.hw}}px;height:{{ram2.hh}}px;pointer-events:auto"></button>
+          </div>
+
+          <div style="position:absolute;left:{{bx}}px;top:{{by}}px;width:488px;height:610px;z-index:25;pointer-events:none">
+            <sc-if value="{{catcher}}" hint-placeholder-val="{{ false }}">
+              <button class="catch" tabindex="-1" aria-hidden="true" onClick="{{catchTap}}" style="left:0;top:0;width:488px;height:610px;border:0;background:transparent;pointer-events:auto"></button>
+            </sc-if>
+            <div aria-hidden="true" style="position:absolute;left:{{sockKey.x}}px;top:{{sockKey.y}}px;width:0;height:0;border-left:12px solid #FFD43B;border-top:12px solid transparent;filter:drop-shadow(0 0 2px rgba(255,255,255,.95)) drop-shadow(0 0 1px #000);opacity:{{sockKey.op}};animation:{{sockKey.anim}};pointer-events:none;z-index:2"></div>
+            <sc-for list="{{sockets}}" as="s" hint-placeholder-count="8">
+              <button class="sock" aria-label="{{s.label}}" onClick="{{s.click}}" style="left:{{s.x}}px;top:{{s.y}}px;width:{{s.w}}px;height:{{s.h}}px;box-sizing:border-box;border:2px {{s.bs}} {{s.bc}};background:{{s.bg}};pointer-events:{{s.pe}};animation:{{s.anim}};transition:background 120ms ease,border-color 120ms ease"></button>
+            </sc-for>
+          </div>
+
+          <sc-if value="{{hasGhost}}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;left:{{ghost.x}}px;top:{{ghost.y}}px;width:{{ghost.w}}px;height:{{ghost.h}}px;box-sizing:border-box;border:2px solid {{ghost.c}};border-radius:4px;box-shadow:0 0 0 2px rgba(255,255,255,.55),0 0 12px {{ghost.c}};z-index:65;pointer-events:none"></div>
+          </sc-if>
+          <sc-if value="{{hl.show}}" hint-placeholder-val="{{ false }}">
+            <div data-hl="1" style="position:absolute;left:{{hl.x}}px;top:{{hl.y}}px;width:{{hl.w}}px;height:{{hl.h}}px;box-sizing:border-box;border-radius:8px;border:3px solid #FFFFFF;box-shadow:0 0 0 3px {{hl.c}},0 0 20px 6px {{hl.glow}};z-index:66;pointer-events:none;animation:hlin .3s ease-out"></div>
+          </sc-if>
+          <sc-for list="{{labels}}" as="l" hint-placeholder-count="0">
+            <div data-label="1" style="position:absolute;left:{{l.x}}px;top:{{l.y}}px;transform:translate(-50%,-50%);z-index:64;pointer-events:none;display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:{{l.fs}}px;font-weight:700;line-height:1;color:#1B1D21;background:rgba(255,255,255,.94);border-radius:999px;padding:{{l.pad}};box-shadow:0 2px 6px rgba(18,32,42,.28)"><span style="width:{{l.dot}}px;height:{{l.dot}}px;border-radius:50%;background:{{l.c}};flex:none"></span>{{l.text}}</div>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{card.show}}" hint-placeholder-val="{{ false }}">
+          <div data-card="1" role="dialog" aria-label="{{card.title}}" style="position:absolute;left:{{card.left}}px;top:{{card.top}}px;width:{{card.w}}px;box-sizing:border-box;z-index:85;background:#FFFFFF;border-radius:14px;box-shadow:0 14px 30px rgba(20,30,40,.22),0 0 0 1px rgba(20,30,40,.08);padding:14px 14px 14px 16px;animation:pop .18s ease-out">
+            <div style="display:flex;align-items:flex-start;gap:10px">
+              <span style="flex:none;width:12px;height:12px;border-radius:3px;margin-top:5px;background:{{card.color}}"></span>
+              <div style="flex:1;min-width:0">
+                <div style="font-size:18px;font-weight:700;line-height:1.25">{{card.title}}</div>
+                <sc-if value="{{card.hasStatus}}" hint-placeholder-val="{{ true }}"><div style="font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.35;color:{{card.statusColor}};margin-top:3px">{{card.status}}</div></sc-if>
+              </div>
+              <button class="cx" aria-label="Close" onClick="{{deselect}}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3L11 11M11 3L3 11" stroke="#33424C" stroke-width="2" stroke-linecap="round"></path></svg></button>
+            </div>
+            <div style="font-size:16px;line-height:1.4;color:#1B1D21;margin-top:8px">{{card.what}}</div>
+            <sc-if value="{{card.hasWhy}}" hint-placeholder-val="{{ true }}"><div style="font-size:15px;line-height:1.4;color:#4A545C;margin-top:6px">{{card.why}}</div></sc-if>
+            <sc-if value="{{card.hasActions}}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+                <sc-if value="{{card.rotate}}" hint-placeholder-val="{{ false }}"><button class="ui" onClick="{{rotateSel}}">Rotate</button></sc-if>
+                <sc-if value="{{card.remove}}" hint-placeholder-val="{{ false }}"><button class="ui" onClick="{{removeSel}}">Take out</button></sc-if>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{fb.show}}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;left:{{fb.left}}px;top:{{fb.top}}px;width:{{fb.w}}px;box-sizing:border-box;z-index:80;background:#1B1D21;color:#FFFFFF;border-radius:12px;padding:11px 14px;font-size:15px;line-height:1.35;display:flex;gap:10px;align-items:flex-start;box-shadow:0 10px 24px rgba(0,0,0,.25);animation:pop .18s ease-out;pointer-events:none">
+            <span style="flex:none;width:10px;height:10px;border-radius:50%;margin-top:5px;background:{{fb.dot}}"></span>
+            <span>{{fb.text}}</span>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+
+    <div style="max-width:1100px;margin:14px auto 0;font-size:12px;line-height:1.5;color:#3E4D57">
+      <details style="margin-bottom:8px">
+        <summary style="cursor:pointer;font-size:13px;font-weight:700;color:#33424C;min-height:28px">How this model is simplified</summary>
+        <ul style="margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.5">
+          <li>The power supply, its cables and the processor cooler are not shown. A real computer needs all three, and must never be switched on without a cooler.</li>
+          <li>The processor drops straight onto the socket. On a real board you lift the lever and metal frame first; the plastic cover pops off when you close it.</li>
+          <li>Memory clips are shown as grey tabs that close when a stick is in. The M.2 screw is not shown.</li>
+          <li>The graphics card is drawn a little shorter than the real one, so it ends at the edge of the board.</li>
+          <li>Brand names and logos have been removed from the photos.</li>
+          <li>The status lights stand in for the debug lights many boards have. They check parts in a fixed order and stop at the first one missing.</li>
+          <li>The monitor is assumed to be plugged into the right port: the graphics card when it is installed, otherwise the board’s own video port.</li>
+          <li>Only the top x16 slot, one x1 slot and one M.2 slot are active. “Hello!” means a drive was found to start from; no real operating system loads.</li>
+        </ul>
+      </details>
+      <p style="margin:0;text-align:center">Photos: <a href="https://commons.wikimedia.org/wiki/File:Asus-ROG-Strix-Z390-F-Gaming-Motherboard_20201120_DSC6025.jpg">motherboard</a> by PantheraLeo1359531 (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Intel_i7_8700K.jpg">processor</a> by ElooKoN (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:16_GiB-DDR4-RAM-Riegel_RAM019FIX_Small_Crop_90_PCNT.png">memory</a> by PantheraLeo1359531 (CC BY 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-top_PNr%C2%B00915.jpg">storage</a> by D-Kuru (CC BY-SA 4.0) · graphics card photographed for PRISM. All cut out, scaled and with logos removed; edited images are shared under the same licences.</p>
+    </div>
+    <div class="vh" aria-live="polite">{{say}}</div>
+  </main>
+
+  <div data-insp="1" style="position:sticky;bottom:0;z-index:90;background:#FFFFFF;border-top:1px solid #DADDDB">
+    <div style="max-width:1180px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;min-height:64px;box-sizing:border-box">
+      <div style="flex:999 1 200px;min-width:0;display:flex;gap:12px;align-items:flex-start">
+        <span style="flex:none;width:14px;height:14px;border-radius:4px;margin-top:4px;background:{{bar.color}}"></span>
+        <div style="min-width:0">
+          <sc-if value="{{bar.hasTitle}}" hint-placeholder-val="{{ false }}"><div style="font-size:17px;font-weight:700;line-height:1.3">{{bar.title}}</div></sc-if>
+          <div style="font-size:15px;line-height:1.4;color:#33383E">{{bar.line}}</div>
+        </div>
+      </div>
+      <sc-if value="{{bar.off}}" hint-placeholder-val="{{ false }}"><button class="ui" onClick="{{togglePower}}">Turn off</button></sc-if>
+      <div aria-label="Parts" style="flex:{{bar.listFlex}};min-width:0;display:flex;gap:8px;flex-wrap:{{bar.wrap}};justify-content:{{bar.justify}};overflow-x:auto;-webkit-overflow-scrolling:touch">
+        <sc-for list="{{chips}}" as="c" hint-placeholder-count="6">
+          <button class="chip" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">
+            <span aria-hidden="true" style="width:10px;height:10px;border-radius:50%;box-sizing:border-box;background:{{c.dot}};border:2px solid {{c.ring}}"></span>{{c.label}}
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</template>
+<script src="runtime/prism-runtime.js"></script>
+<script src="assets/lab-assets.js"></script>
+<script src="lab.js"></script>
+<script src="../guide.js"></script><script src="steps.js"></script>
+</body>
+</html>

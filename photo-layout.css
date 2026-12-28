@@ -1,0 +1,13 @@
+/* Gallery-only presentation adjustments. The photographic lab logic is unchanged. */
+@media (max-width: 720px) {
+  [data-stage-host] { overflow: clip; overflow-clip-margin: 3px; }
+  [data-hdr] > div > div:last-child { flex-wrap: wrap; margin-left: 0 !important; max-width: 100%; }
+  [data-hdr] .ui { padding-inline: .65rem; }
+  [data-insp] [aria-label="Parts"] { flex: 1 1 100% !important; justify-content: flex-start !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app *, #app *::before, #app *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

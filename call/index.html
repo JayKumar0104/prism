@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Save the Call</title>
+<meta name="description" content="An interactive network where a video call and a big game download share one connection into a home. Learners start the download, cut cables, and change the connection to see why call packets arrive late or get dropped.">
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a class="logo" href="../index.html" aria-label="PRISM, all sims">PRISM</a><h1>Save the Call</h1><button class="btn" id="reset">Start over</button></header>
+<section id="guide"></section>
+<main class="stage">
+  <figure class="screen"><canvas id="video" role="img" aria-label="Video call. A friend is showing you a graphics card."></canvas><figcaption>Your laptop screen</figcaption></figure>
+  <div class="panel delay"><p>Delay <b id="ms">80 ms</b></p><div class="plot"><canvas id="line" role="img" aria-label="Delay of the call over the last 20 seconds"></canvas></div></div>
+  <section class="map" aria-label="Map of the network"><canvas id="net" aria-hidden="true"></canvas><div id="cables"></div></section>
+  <section class="tries" aria-label="Earlier tries"><h2>Your earlier tries</h2><ol id="tries"></ol></section>
+</main>
+<section class="dock">
+  <button class="btn go" id="dl">Start a big download</button>
+  <button class="btn tog" id="big" aria-pressed="false">Bigger connection</button>
+  <button class="btn tog" id="first" aria-pressed="false">Let the call go first</button>
+  <p class="say" role="status"><strong></strong><span></span></p>
+</section>
+<details class="about"><summary>How this model is simplified</summary>
+<p><b>What is modelled.</b> Every dot is worked out one at a time. It takes time to travel, waits in line when a cable is busy, and is dropped when the line has no space left. Each blue packet carries a third of the picture's tiles for the next three quarters of a second. A tile on the screen only moves if its packet got there in time. Nothing on the call screen is a recorded effect.</p>
+<p><b>What is slowed down.</b> The network runs about 10 times slower than real life so you can follow the dots. The delay is turned back into network time: one second on the map counts as 100 ms. The camera picture is not slowed down. Each dot stands for a bundle of many real packets. All numbers belong to this model and are not measurements.</p>
+<p><b>The download.</b> It uses six connections. Each one speeds up until a packet goes missing, then slows to half, which is roughly how real downloads share the internet. Here the game server is always faster than your connection, so the download grows to fill whatever you have. If a real server were slower than your connection, a bigger connection would leave room to spare and could fix the call.</p>
+<p><b>Letting the call go first.</b> The line forms where the internet enters the slower cable to your home, on your provider's side. Real home routers can't reorder that line directly. Many get close by holding downloads back a little so the line never forms there.</p>
+<p><b>Earlier tries.</b> The stuck number is how much of the picture was old, averaged over that try. It leaves out the first 4 seconds after you press a button, while the line settles.</p>
+<p><b>Left out.</b> Wi-Fi, the voice in the call, the video going back to your friend, and the small replies that travel back. Real call apps can also lower their picture quality or wait longer when the network is busy. Finding another way round a cut cable takes 1.5 seconds on the map. Real networks can be quicker or much slower.</p>
+<p><b>Photos.</b> Graphics card: photographed for PRISM. Router: Evan-Amos, public domain. The room, laptops and console are drawings.</p>
+</details>
+<script src="../kit.js"></script><script src="model.js"></script><script src="sim.js"></script><script src="../guide.js"></script><script src="steps.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shape the Heatsink</title>
+<meta name="description" content="Draw a heatsink out of a fixed amount of metal, switch the chip on, and see whether your shape keeps it cool. A live heat and airflow model decides how fast the chip can run.">
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a class="logo" href="../index.html" aria-label="PRISM, all sims">PRISM</a><h1>Shape the Heatsink</h1><button class="btn" onclick="setTimeout(() => location.reload())">Start over</button></header>
+<section id="guide"></section>
+<main class="stage hs">
+  <p class="ask">You have this much metal. What shape keeps the chip at full speed?</p>
+
+  <section class="view" aria-label="Heatsink seen from the side">
+    <canvas id="view" tabindex="0" role="application" aria-label="Drawing area above the chip. Arrow keys move the pen. Space raises or removes a fin. Shift and an arrow draws."></canvas>
+  </section>
+
+  <section class="make" aria-label="Metal and shapes">
+    <div id="tool"></div>
+    <div class="metal"><b id="metalText">Metal left</b><div class="bar" id="metalBar"><i></i></div></div>
+    <div class="shapes" id="shapes" role="group" aria-label="Starting shapes"></div>
+    <div class="count" id="count"><label for="n">Number of fins <b id="nText">4</b></label><input id="n" type="range" min="3" max="24" value="4"><canvas id="graph" role="img" aria-label="Graph of chip speed for each number of fins tested"></canvas><p id="sides"></p></div>
+  </section>
+
+  <section class="chip" aria-label="The chip at work">
+    <div class="job"><h2>The chip is drawing this</h2><canvas id="job" role="img" aria-label="A picture the chip is working out, one tile at a time"></canvas></div>
+    <div class="zoom"><h2 id="zoomText">Zoomed in: paste</h2><canvas id="zoom" role="img" aria-label="Close-up of the heatsink and the chip's lid. Both surfaces are bumpy."></canvas></div>
+    <div class="meters">
+      <p class="speed"><span>Chip speed</span><b id="speed">off</b></p>
+      <div class="thermo"><span>Chip heat</span><div class="tube"><i id="heat"></i><em></em></div><span class="lim">too hot</span></div>
+    </div>
+  </section>
+
+  <section class="tries" aria-label="Shapes you have tried" hidden>
+    <h2>Tried so far</h2>
+    <div id="tries"></div>
+  </section>
+</main>
+<div class="dock">
+  <p class="say" aria-live="polite"><strong></strong><span></span></p>
+  <div id="paste"></div>
+  <div id="fan"></div>
+  <button class="btn go" id="go">Start the work</button>
+</div>
+<details class="about"><summary>How this model is simplified</summary>
+  <p>What is real: the picture is a grid of 96 by 64 squares. Many times a second the page works out how much heat moves between every pair of neighbouring squares, and how fast air gets through every gap. The chip speed is never looked up. The chip slows itself down only when its own squares pass the limit.</p>
+  <p>What is simplified: it's a flat slice, not a whole 3D heatsink. The fan pulls air up from the top and fresh air slips in from the front and back, while many real fans blow down onto the fins or straight through them. Narrow gaps slow the air by a simple rule based on gap width, without swirls or noise. Heat and chip speed rise together in a straight line; in a real chip a small cut in speed saves more heat than that, so real slowdowns are usually gentler. No heat leaves through the circuit board. Everything warms up in seconds here, and it can take minutes in a real computer.</p>
+  <p>The close-up of the paste is a drawing, not to scale. Its yellow dots cross in the same proportions the model uses for paste, touching metal and trapped air.</p>
+  <p>Without thermal paste, the model lets the two flat surfaces touch only at a few high spots. The size of that gap is a teaching choice.</p>
+  <p>The percentages belong to this model. They aren't measurements of a real computer. Tile pictures are Julia sets, worked out by this page at the model chip's speed.</p>
+  <p>Keyboard: tab to the drawing, move with the arrow keys, press space to raise a fin, or hold shift with an arrow to draw.</p>
+</details>
+<details class="about math"><summary>See the math</summary>
+  <div class="cross" aria-hidden="true"><i>60</i><i>80</i><i class="mid">50</i><i>40</i><i>60</i></div>
+  <p>The metal is cut into little squares, and each one follows the same rule: <b>move toward the average of your four neighbors.</b> Here the middle square is 50, and its neighbors average 60. So it warms up. If it were 60 too, it would stay at 60, even with heat flowing through it.</p>
+  <p>The farther a square is from that average, the faster it changes. Scientists write the rule like this:</p>
+  <p class="eq">∂<i>T</i>/∂<i>t</i> = <i>α</i> ∇²<i>T</i></p>
+  <p><b>∂T/∂t</b> is how fast the temperature is changing right now. <b>∇²T</b> is called the Laplacian. It compares a spot with the average around it: positive if the neighbors are warmer, negative if they're cooler, and zero if it matches. <b>α</b> says how quickly heat spreads in that material. It's big for metal, so heat races through a fin.</p>
+  <p>This page works that out for thousands of squares, many times a second. It also adds the heat the chip makes and the heat the moving air carries away.</p>
+</details>
+<script src="../kit.js"></script>
+<script src="model.js"></script>
+<script src="sim.js"></script><script src="../guide.js"></script><script src="steps.js"></script>
+</body>
+</html>

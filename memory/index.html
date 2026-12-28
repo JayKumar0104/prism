@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which Slots?</title>
+<meta name="description" content="Put memory sticks into a photographed motherboard and fly a game to see whether the choice of slots matters. Two setups play side by side so they can be compared.">
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="top"><a class="logo" href="../index.html" aria-label="PRISM, all sims">PRISM</a><h1>Which Slots?</h1><p class="ask">Same 16 GB of memory. Does it matter which slots you use?</p><button class="btn" id="clear">Start over</button></header>
+<section id="guide"></section>
+  <section class="stage" id="stage" aria-label="Workbench">
+    <div class="board" id="board">
+      <div class="photo"><img class="pcb" src="../assets/board.webp" alt="Photo of a motherboard with four memory slots beside the processor" draggable="false"><img class="ssd" src="../assets/ssd.webp" alt="" draggable="false"><img class="cpu" src="../assets/cpu.webp" alt="" draggable="false"></div>
+      <div id="slots"></div>
+      <svg id="leads" aria-hidden="true"></svg>
+      <div id="names"></div>
+      <div class="led" id="led"><i></i><span class="tag">DRAM light</span></div>
+    </div>
+    <canvas id="lanes" aria-hidden="true"></canvas>
+    <div class="screens" id="screens">
+      <figure class="mon" id="was" hidden><figcaption><b>Before</b> <span class="cfg"></span></figcaption><div class="glass"><canvas></canvas></div><p class="rate"><b></b> <span></span></p></figure>
+      <figure class="mon" id="now"><figcaption><b>Now</b> <span class="cfg"></span></figcaption><div class="glass"><canvas tabindex="0" role="img" aria-label="Monitor"></canvas><span class="hint" id="hint"></span></div><p class="rate"><b></b> <span></span></p></figure>
+    </div>
+    <div class="tray" id="tray"></div>
+    <div class="tried" id="tried" hidden><span>Compare with</span><div></div></div>
+    <div id="sticks"></div>
+  </section>
+  <section class="dock">
+    <p class="say" role="status" aria-live="polite"><strong></strong><span></span></p>
+    <fieldset id="gfx"></fieldset>
+    <fieldset id="jobs"></fieldset>
+    <div class="acts"><button class="btn go" id="power">Power on</button></div>
+  </section>
+</main>
+<details class="about"><summary>How this model is simplified</summary>
+<p>The numbers here come from this model. They aren't measurements of a real computer.</p>
+<p><b>What it does.</b> Each memory channel hands over one block at a time. The game needs 120 blocks for every picture, plus a little drawing time, and a picture only appears when all of its blocks have arrived. Where both channels hold memory, neighbouring blocks take turns between them. If one channel holds more, the extra part comes through that channel alone. Whatever doesn't fit in memory comes from the SSD, which is set to one twentieth of the speed of one channel.</p>
+<p><b>What it leaves out.</b> The processor's own small memory, how a real computer picks what to keep in memory, and waiting time inside each stick. The game is drawn by the processor's built-in graphics, which share the main memory. Reviewers at <a href="https://www.techspot.com/review/1574-amd-ryzen-5-2400g-and-ryzen-3-2200g/page8.html">TechSpot</a> found one processor with built-in graphics lost about a third of its frames with a single channel. The model is set to match that. With a separate graphics card, which has its own memory, published differences run from almost nothing to well over a tenth, depending on the game. The model is set to about a tenth. A real game would also change speed from one place to the next.</p>
+<p><b>On the picture.</b> The two channels drawn over the board are a diagram, not the real wires. Each moving square stands for 128 blocks. The same photo is used for the 8 GB and 16 GB sticks. In real life, turn the computer off and unplug it before you touch the memory, and follow the manual for your own board.</p>
+<p><b>Photos.</b> Edited from the originals, with logos removed. Motherboard: <a href="https://commons.wikimedia.org/wiki/File:Asus-ROG-Strix-Z390-F-Gaming-Motherboard_20201120_DSC6025.jpg">PantheraLeo1359531</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Processor: <a href="https://commons.wikimedia.org/wiki/File:Intel_i7_8700K.jpg">ElooKoN</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Memory: <a href="https://commons.wikimedia.org/wiki/File:16_GiB-DDR4-RAM-Riegel_RAM019FIX_Small_Crop_90_PCNT.png">PantheraLeo1359531</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. SSD: <a href="https://commons.wikimedia.org/wiki/File:Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-top_PNr%C2%B00915.jpg">D-Kuru</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The edited processor and SSD photos keep the same CC BY-SA 4.0 license, so anyone can reuse them under those terms.</p>
+</details>
+<script src="../kit.js"></script><script src="model.js"></script><script src="terrain.js"></script><script src="screens.js"></script><script src="slowmo.js"></script><script src="sim.js"></script><script src="../guide.js"></script><script src="steps.js"></script>
+</body>
+</html>

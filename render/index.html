@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Render Race</title>
+<meta name="description" content="A workshop activity where the device really draws a 3D picture of PC parts, square by square, with 1, 2, 4 or 8 CPU workers or the GPU, and times it. A second job, a chain of steps, shows what happens when every step needs the answer from the step before.">
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a class="logo" href="../index.html" aria-label="PRISM, all sims">PRISM</a><h1>Render Race</h1><button class="btn" onclick="setTimeout(() => location.reload())">Start over</button></header>
+<section id="guide"></section>
+<main class="stage">
+  <div class="shot"><canvas id="base" width="960" height="600" role="img" aria-label="The picture being drawn"></canvas><canvas id="over" aria-hidden="true"></canvas><span class="tag" id="count" hidden></span></div>
+  <section class="side" aria-label="Timing">
+    <p class="clock"><b id="clock">0.0</b> <span>seconds</span><small>Timed on this device</small><small class="key"><i class="on"></i>busy <i class="off"></i>waiting</small></p>
+    <div class="lanes"><canvas id="lanes" role="img" aria-label="When each worker was busy"></canvas></div>
+    <div id="runs"></div>
+  </section>
+</main>
+<div class="dock">
+  <p class="say" aria-live="polite"><strong>Getting ready</strong><span>Checking how fast this device is, so the job is the right size.</span></p>
+  <fieldset id="job"></fieldset>
+  <fieldset id="who"></fieldset>
+  <button class="btn go" id="go" disabled>Start</button>
+</div>
+<details class="about"><summary>How this model is simplified</summary>
+<p><b>What is real.</b> Your browser works out every dot of the picture and every step of the ball while you watch. Nothing is played back. The times are measured on this device, from pressing Start until the last piece is on the screen. The CPU workers and the GPU run the same maths.</p>
+<p><b>How big the job is.</b> <span id="size">The page times a small sample when it opens.</span> It picks a size that should keep 1 worker busy for about 7 seconds, then uses that same job for every race until you reload the page.</p>
+<p><b>What isn't counted.</b> Starting the workers, loading the code and a short practice run happen before the clock starts. That goes for the GPU as well.</p>
+<p><b>Workers and cores.</b> A worker is a small program. The device decides which core runs it, and other apps want those cores too, so times change a little from race to race. Some chips mix fast cores and slower ones.</p>
+<p><b>The picture.</b> It follows rays of light through simple shapes, with up to three bounces. Real film software follows far more rays. The parts are made from shapes, not photographs.</p>
+<p><b>The chain.</b> It is a ball swinging over six magnets with no rubbing or air. Its steps are much smaller than a game would use, so that the job lasts long enough to watch. The GPU rounds its numbers off more than the CPU, so its ball drifts onto a different path. It does the same number of steps with the same rule. If the GPU needs more than about three times as long as 1 worker should, the race is stopped. Some other jobs that look like chains can be rearranged to share out. This one can't be split into turns that run at the same time.</p>
+</details>
+<script src="../kit.js"></script>
+<script src="scene.js"></script>
+<script src="model.js"></script>
+<script src="workers.js"></script>
+<script src="sim.js"></script><script src="../guide.js"></script><script src="steps.js"></script>
+</body>
+</html>

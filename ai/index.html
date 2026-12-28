@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build an AI Machine</title>
+<meta name="description" content="Add memory chips to a graphics card, load an AI and ask it a question. The answer types out at the speed the machine can really manage, so you can work out which part everything is waiting for.">
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="top"><a class="logo" href="../index.html" aria-label="PRISM, all sims">PRISM</a><h1>Build an AI Machine</h1><p class="ask">What is the answer waiting for?</p><button class="btn" onclick="setTimeout(() => location.reload())">Start over</button></header>
+<section id="guide"></section>
+  <section class="stage">
+    <div class="left">
+      <div class="phone">
+        <p class="q"><span id="q"></span><button id="other" class="btn">Another question</button></p>
+        <p class="a" id="a"></p>
+        <p class="speed"><b id="rate"></b> <span id="unit"></span></p>
+      </div>
+      <div class="runs"><h2>Machines tried</h2><ol id="runs"></ol></div>
+    </div>
+    <div class="right"><canvas id="cv" aria-hidden="true"></canvas><div id="pads"></div></div>
+  </section>
+  <section class="dock">
+    <p class="say" role="status" aria-live="polite"><strong></strong><span></span></p>
+    <fieldset id="ai"></fieldset><fieldset id="memory"></fieldset><fieldset id="math"></fieldset>
+    <button class="btn go" id="go">Ask</button>
+  </section>
+</main>
+<details class="about"><summary>How this model is simplified</summary>
+<p>The speeds here come from this model. They aren't measurements of a real computer. The answers were written ahead of time, and no AI runs on this page. What the model works out is how fast the words can come.</p>
+<p><b>What it does.</b> An AI that writes is a very large set of numbers. For every word, all of those numbers get read out of memory and used in the math part, and the next word can't start until this one is done. Each block in the picture is 1 GB of numbers, about a billion of them. If the AI is bigger than the card's memory, the leftover blocks sit in the computer's ordinary RAM, and reading them is much slower.</p>
+<p><b>The speeds.</b> Normal card memory reads 500 GB each second, close to a mid-range gaming card. Fast memory reads 2,000 GB each second, like the memory stacked beside an <a href="https://apxml.com/courses/designing-and-sizing-production-llm-infrastructure/chapter-3-inference-dynamics-attention/decode-phase-memory-bandwidth">NVIDIA A100</a> data center chip. The road from ordinary RAM carries 30 GB each second.</p>
+<p><b>What it leaves out.</b> Real AIs write in pieces of words, and some only use part of their numbers each time. The math part's speed was picked so that it can become the slow part too. In data centers that happens when one chip answers many people at once. You can't add memory chips to a real graphics card after you buy it, and on real cards extra chips often add speed as well as room. The coins are made up.</p>
+<p><b>Photos.</b> Graphics card photographed for PRISM. Memory stick: <a href="https://commons.wikimedia.org/wiki/File:16_GiB-DDR4-RAM-Riegel_RAM019FIX_Small_Crop_90_PCNT.png">PantheraLeo1359531</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, edited with logos removed.</p>
+</details>
+<script src="../kit.js"></script><script src="model.js"></script><script src="answers.js"></script><script src="sim.js"></script><script src="../guide.js"></script><script src="steps.js"></script>
+</body>
+</html>
