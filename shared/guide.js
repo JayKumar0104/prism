@@ -21,18 +21,20 @@ function Guide(o) {
   const nav = performance.getEntriesByType('navigation')[0]; if (!nav || nav.type !== 'reload') kept(false); // but every sim you open starts with its steps showing
   const need = o.steps.filter(s => !s.opt).length;
   let trackText = '', look, count = '', fresh = 0;
-  let at = -1, guess = null, shut = false, hint = 0, done = false, spot = null, words = '', since = 0, acted = false, before = '', mems = {}, armed = new Set(), early = {}, got = new Set(), mem = {}, all = {}, off = kept(), near = '', doText = '', box = null, foundText = '', outcome = '';
+  let at = -1, guess = null, shut = false, hint = 0, done = false, spot = null, words = '', since = 0, acted = false, before = '', mems = {}, armed = new Set(), early = {}, got = new Set(), fin = new Set(), mem = {}, all = {}, off = kept(), near = '', doText = '', box = null, foundText = '', outcome = '';
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const val = (f, ...a) => typeof f === 'function' ? f(...a) : f || '';
   const go = n => { at = Math.max(-1, Math.min(o.steps.length, n)); guess = null; shut = false; hint = 0; done = false; spot = null; words = ''; since = fresh = Date.now(); acted = false; near = ''; before = ''; mem = mems[at] = (!got.has(at) && mems[at]) || {}; const s = o.steps[at]; trackText = ''; if (box && innerWidth <= 820) box.style.minHeight = ''; doText = s ? val(s.do, box && o.state() || {}, mem, all) : ''; if (early[at]) { done = true; foundText = s.late ? val(s.found, o.state(), mem, all) : early[at]; outcome = 'You already did this one. Here is what you saw.'; delete early[at]; } draw(); };
   // The earliest step that isn't finished, then the bonuses.
   const nextUp = () => { const left = i => (!got.has(i) || early[i]) && !o.steps[i].opt, k = o.steps.map((_, i) => i); const n = k.find(i => i !== at && left(i)); return n !== undefined ? n : k.find(i => i !== at && o.steps[i].opt && (!got.has(i) || early[i])); };
+  // An optional extension that hasn't really been done, even if it was skipped. The last question still offers it.
+  const ext = () => o.steps.findIndex((s, i) => s.opt && !fin.has(i));
   function draw() {
     if (!box) return; box.className = off ? 'off' : at < 0 || at === o.steps.length || done ? 'ready' : ''; box.classList.toggle('opt', !off && at >= need); document.documentElement.dataset.step = off ? 'all' : at < 0 ? 'start' : at === o.steps.length ? 'end' : at + 1; document.documentElement.classList.toggle('guided', !off); document.documentElement.classList.toggle('waiting', !off && at < 0);
     const s = o.steps[at], n = o.steps.length; const home = '<a class="plain" href="../index.html">All sims</a>', leave = o.next ? `<a class="b" href="${o.next.href}">${esc(o.next.text)}</a>` : ''; let where = '', txt = '', act = '';
     if (off) { box.innerHTML = '<div class="in"><button class="plain" data-a="show">Show steps</button></div>'; return size(); }
     if (at < 0) { where = 'Your mission'; txt = `<p class="do">${esc(o.mission)}</p><p class="more">${need} steps${n > need ? `, then ${n - need === 1 ? 'an optional extension' : 'optional extensions'} if you have time` : ''}. Blue arrows show you how to do it. What you find out is up to you.</p>`; act = '<button class="b next" data-a="next">Start step 1</button>'; }
-    else if (at === n) { where = '<em>Optional extension</em><button data-a="back">Back</button>'; txt = `<p class="do">What if?</p><p class="more">${esc(o.whatif)}</p>`; act = leave || `<b class="over">All done here. Go back to the video.</b>${home}`; }
+    else if (at === n) { const k = ext(); where = '<em>Last question</em><button data-a="back">Back</button>'; txt = `<p class="do">What if?</p><p class="more">${esc(o.whatif)}</p>`; act = (k < 0 ? '' : `<button class="b bonus" data-a="ext">Optional extension${n - need > 1 ? ' ' + (k + 1 - need) : ''}</button>`) + (leave || `<b class="over">All done here. Go back to the video.</b>${home}`); }
     else {
       const name = s.opt ? `Optional extension${n - need > 1 ? ' ' + (at + 1 - need) : ''}` : `Step ${at + 1}`, more = o.steps[nextUp()];
       where = `${s.task ? `<em>${esc(s.task)}</em>` : ''}${s.opt ? name : `${name} of ${need}`}<button data-a="back">Back</button>`;
@@ -58,9 +60,9 @@ function Guide(o) {
   function click(e) {
     const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a; if (e.detail && Date.now() - fresh < 600 && a !== 'hide') return; // a double tap must not answer the next question
     if (b.dataset.g) { guess = +b.dataset.g; if (innerWidth <= 820) box.style.minHeight = ''; draw(); }
-    else if (a === 'next') { if (at >= 0 && !done) got.add(at); const n = at < 0 ? 0 : nextUp(); go(n === undefined || (!done && o.steps[n].opt && !o.steps[at].opt) ? o.steps.length : n); } else if (a === 'end') go(o.steps.length); else if (a === 'see') o.steps[at].show.open(); else if (a === 'back') go(at - 1); else if (a === 'hint') { hint++; draw(); } else if (a === 'hide') { off = true; kept(true); draw(); } else if (a === 'show') { off = false; kept(false); draw(); }
-    if ((a === 'next' || a === 'back' || a === 'end') && box.getBoundingClientRect().top < 0) scrollTo({ top: 0, behavior: 'auto' }); // the next question is at the top
-    if (a === 'next' || a === 'back' || b.dataset.g) poll();
+    else if (a === 'next') { if (at >= 0 && !done) got.add(at); const n = at < 0 ? 0 : nextUp(); go(n === undefined || (!done && o.steps[n].opt && !o.steps[at].opt) ? o.steps.length : n); } else if (a === 'end') go(o.steps.length); else if (a === 'ext') go(ext()); else if (a === 'see') o.steps[at].show.open(); else if (a === 'back') go(at - 1); else if (a === 'hint') { hint++; draw(); } else if (a === 'hide') { off = true; kept(true); draw(); } else if (a === 'show') { off = false; kept(false); draw(); }
+    if ((a === 'next' || a === 'back' || a === 'end' || a === 'ext') && box.getBoundingClientRect().top < 0) scrollTo({ top: 0, behavior: 'auto' }); // the next question is at the top
+    if (a === 'next' || a === 'back' || a === 'ext' || b.dataset.g) poll();
     const f = box.querySelector('.next, .act button'); if (f && a !== 'hint') f.focus({ preventScroll: true });
   }
   function poll() {
@@ -74,19 +76,19 @@ function Guide(o) {
       if (x.fits(S, m2, all)) armed.add(i); if (!armed.has(i)) return;
       if (!done && at >= 0 && i > at && o.steps[at].passed && nextUp() === i) { got.add(at); return go(i); }
       if (x.near) x.near(S, m2, all); if (x.track) x.track(S, m2, all);
-      if (x.done(S, m2, all)) { got.add(i); early[i] = val(x.found, S, m2, all); note(`That's also ${x.opt ? `optional extension ${i + 1 - need}` : `step ${i + 1}`}. It's ticked off for when you get there.`); }
+      if (x.done(S, m2, all)) { got.add(i); fin.add(i); early[i] = val(x.found, S, m2, all); note(`That's also ${x.opt ? `optional extension ${i + 1 - need}` : `step ${i + 1}`}. It's ticked off for when you get there.`); }
     });
     const s = o.steps[at]; if (!s || done) { if (Date.now() - since > 2500 || at < 0) acted = false; return; }
     if (acted && guess === null) shut = true; acted = false;
     spot = s.point ? s.point(S, mem, all) : null; const c2 = s.count ? s.count(S, mem) || '' : '';
     if (c2 !== count) { const had = count; count = c2; const e = box.querySelector('.count'); if (e && c2 && had) e.textContent = c2; else draw(); }
     if (s.done(S, mem, all)) {
-      done = true; got.add(at); since = Date.now(); before = ''; foundText = val(s.found, S, mem, all); const r = s.guess && guess !== null ? s.guess.answer(S, mem, all) : null;
+      done = true; got.add(at); fin.add(at); since = Date.now(); before = ''; foundText = val(s.found, S, mem, all); const r = s.guess && guess !== null ? s.guess.answer(S, mem, all) : null;
       outcome = r === null ? '' : r === guess ? 'Your guess was right.' : `You guessed "${s.guess.options[guess]}".`; draw();
     } else { const t = s.near ? s.near(S, mem, all) || '' : ''; const d = val(s.do, S, mem, all); const k = s.track ? s.track(S, mem, all).map(([x, on]) => `<li${on ? ' class="on"' : ''}>${on ? '&#10003; ' : ''}${esc(x)}</li>`).join('') : ''; const w = spot ? spot[1] : ''; const c = shut || guess === null && !!(s.guess && s.guess.closed && s.guess.closed(S, mem, all)); if (t !== near || d !== doText || c !== shut || k !== trackText || w !== words || (spot && spot[2]) !== look) {  look = spot && spot[2]; words = w; shut = c; trackText = k; near = t; doText = d; draw(); } }
   }
   // Start over (or Reset) in the title bar puts the steps back to the mission too, and shows them if they were hidden.
-  function reset() { all = {}; mems = {}; got.clear(); armed.clear(); early = {}; before = ''; off = false; kept(false); go(-1); }
+  function reset() { all = {}; mems = {}; got.clear(); fin.clear(); armed.clear(); early = {}; before = ''; off = false; kept(false); go(-1); }
   document.addEventListener('click', e => { const b = e.target.closest('header button'); if (b && /^(reset|start over)$/i.test(b.textContent.trim())) reset(); });
   // Using anything in the sim counts as doing something. Looking around, scrolling and the title bar don't.
   for (const type of ['pointerup', 'input', 'keyup']) document.addEventListener(type, e => { const t = e.target; if (t.closest && !t.closest('#guide,header,footer,details,dialog,#jump,.mon') && t.closest('button,input,label,canvas')) acted = true; }, true);
