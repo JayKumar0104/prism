@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Render Race</title>
 <meta name="description" content="A workshop activity where the device really draws a 3D picture of PC parts, square by square, with 1, 2, 4 or 8 CPU workers or the GPU, and times it. A second job, a chain of steps, shows what happens when every step needs the answer from the step before.">
-<link rel="stylesheet" href="../kit.css">
-<link rel="stylesheet" href="../guide.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="../shared/guide.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -34,10 +34,10 @@
 <p><b>The picture.</b> It follows rays of light through simple shapes, with up to three bounces. Real film software follows far more rays. The parts are made from shapes, not photographs.</p>
 <p><b>The chain.</b> It is a ball swinging over six magnets with no rubbing or air. Its steps are much smaller than a game would use, so that the job lasts long enough to watch. The GPU rounds its numbers off more than the CPU, so its ball drifts onto a different path. It does the same number of steps with the same rule. If the GPU needs more than about three times as long as 1 worker should, the race is stopped. Some other jobs that look like chains can be rearranged to share out. This one can't be split into turns that run at the same time.</p>
 </details>
-<script src="../kit.js"></script>
+<script src="../shared/kit.js"></script>
 <script src="scene.js"></script>
 <script src="model.js"></script>
 <script src="workers.js"></script>
-<script src="sim.js"></script><script src="../guide.js"></script><script src="steps.js"></script>
+<script src="sim.js"></script><script src="../shared/guide.js"></script><script src="steps.js"></script>
 </body>
 </html>

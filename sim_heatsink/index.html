@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shape the Heatsink</title>
 <meta name="description" content="Draw a heatsink out of a fixed amount of metal, switch the chip on, and see whether your shape keeps it cool. A live heat and airflow model decides how fast the chip can run.">
-<link rel="stylesheet" href="../kit.css">
-<link rel="stylesheet" href="../guide.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="../shared/guide.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -62,8 +62,8 @@
   <p><b>∂T/∂t</b> is how fast the temperature is changing right now. <b>∇²T</b> is called the Laplacian. It compares a spot with the average around it: positive if the neighbors are warmer, negative if they're cooler, and zero if it matches. <b>α</b> says how quickly heat spreads in that material. It's big for metal, so heat races through a fin.</p>
   <p>This page works that out for thousands of squares, many times a second. It also adds the heat the chip makes and the heat the moving air carries away.</p>
 </details>
-<script src="../kit.js"></script>
+<script src="../shared/kit.js"></script>
 <script src="model.js"></script>
-<script src="sim.js"></script><script src="../guide.js"></script><script src="steps.js"></script>
+<script src="sim.js"></script><script src="../shared/guide.js"></script><script src="steps.js"></script>
 </body>
 </html>

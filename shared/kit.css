@@ -1,6 +1,6 @@
 /* PRISM sim kit: the photo-bench look shared by every sim. */
-@font-face{font-family:'Atkinson Hyperlegible';font-weight:400;src:url(assets/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Atkinson Hyperlegible';font-weight:700;src:url(assets/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:400;src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:700;src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2')}
 :root{color-scheme:light;--bench:#C9D7DE;--grid:#BCCCD5;--ink:#1B1D21;--soft:#4C5660;--paper:#fff;--line:#CDD2D0;--dark:#1E2730;--dark2:#2C3843;
 --ram:#7A4FD0;--cpu:#D99A00;--ssd:#1D6FD8;--gpu:#17924A;--hot:#E2452F;--ok:#17924A;--focus:#1D6FD8}
 *{box-sizing:border-box;min-width:0}

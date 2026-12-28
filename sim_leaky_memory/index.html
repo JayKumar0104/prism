@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Leaky Memory</title>
 <meta name="description" content="An interactive memory chip whose cells lose their charge. Learners draw a picture in it, refill rows by hand, set how often the computer refills, and compare it with an SSD when the power goes off.">
-<link rel="stylesheet" href="../kit.css">
-<link rel="stylesheet" href="../guide.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="../shared/guide.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,7 +14,7 @@
 <section id="guide"></section>
 <main class="stage">
   <section class="chip" aria-label="Inside a memory chip">
-    <div class="head"><div class="stick"><img src="../assets/ram.webp" alt="A memory stick"></div><h2>Inside a memory chip</h2><button class="btn small" id="sample">Draw one for me</button><button class="btn small" id="clear">Clear</button></div>
+    <div class="head"><div class="stick"><img src="../shared/photos/ram.webp" alt="A memory stick"></div><h2>Inside a memory chip</h2><button class="btn small" id="sample">Draw one for me</button><button class="btn small" id="clear">Clear</button></div>
     <div class="cells"><div id="rows" role="group" aria-label="Refill a row"></div><canvas id="grid" tabindex="0" role="application" aria-label="80 memory cells in 8 rows. Arrow keys move. Space fills or empties a cell."></canvas></div>
   </section>
   <section class="out" aria-label="What the computer sees">
@@ -28,7 +28,7 @@
     <p class="key"><i class="r"></i>refilling a row <i class="w"></i>other work</p>
   </section>
   <section class="ssd" aria-label="SSD">
-    <img src="../assets/ssd.webp" alt="An SSD"><canvas id="disk" role="img" aria-label="The picture saved on the SSD"></canvas>
+    <img src="../shared/photos/ssd.webp" alt="An SSD"><canvas id="disk" role="img" aria-label="The picture saved on the SSD"></canvas>
     <div><h2>SSD</h2><button class="btn small" id="save">Save</button><button class="btn small" id="load">Load</button></div>
   </section>
 </main>
@@ -47,6 +47,6 @@
 <p><b>The SSD.</b> SSD cells trap their charge behind a layer that barely leaks, so they usually keep it for years with the power off. They're also much slower than memory, and this page doesn't show that.</p>
 <p><b>Photos.</b> Memory: <a href="https://commons.wikimedia.org/wiki/File:16_GiB-DDR4-RAM-Riegel_RAM019FIX_Small_Crop_90_PCNT.png">PantheraLeo1359531</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. SSD: <a href="https://commons.wikimedia.org/wiki/File:Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-top_PNr%C2%B00915.jpg">D-Kuru</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Edited from the originals, with logos removed. The edited SSD photo keeps the same CC BY-SA 4.0 license, so anyone can reuse it under those terms.</p>
 </details>
-<script src="../kit.js"></script><script src="model.js"></script><script src="sim.js"></script><script src="../guide.js"></script><script src="steps.js"></script>
+<script src="../shared/kit.js"></script><script src="model.js"></script><script src="sim.js"></script><script src="../shared/guide.js"></script><script src="steps.js"></script>
 </body>
 </html>

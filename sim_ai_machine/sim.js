@@ -1,7 +1,7 @@
 (() => {
   const { S } = Model, cfg = { ai: 'big', chips: 3, memory: 'normal', math: 'normal' };
   const BLUE = '#6FB7E9', cv = $('#cv'), pads = $('#pads'), go = $('#go');
-  const card = new Image(), stick = new Image(); card.src = '../assets/gpu_face.webp'; stick.src = '../assets/ram.webp'; card.onload = stick.onload = () => draw();
+  const card = new Image(), stick = new Image(); card.src = '../shared/photos/gpu_face.webp'; stick.src = '../shared/photos/ram.webp'; card.onload = stick.onload = () => draw();
   let m = null, on = false, runs = [], qa = 0, words = Answers[0][1].split(' '), told = 0, G = null, dots = [], carry = { memory: 0, ram: 0 }, shown = -1, W = 0, H = 0;
   // Each block is 1 GB. The little number on it is only there to say "this is made of numbers".
   let seed = 11; const digits = Array.from({ length: 48 }, () => { seed = seed * 16807 % 2147483647; const v = seed / 2147483647; return (v < .5 ? '-' : '') + '.' + String(Math.floor(v * 90 + 10)); });

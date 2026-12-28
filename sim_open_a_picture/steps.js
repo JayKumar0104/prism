@@ -26,5 +26,5 @@ Guide({
       done: S => S.on && S.open && !S.busy, found: 'It came back because it was saved in storage. When the computer started, it copied its own system into memory first. Your picture came after that.' }
   ],
   whatif: "What if you're writing homework and the power goes out before you save? Which box was your homework in? What could you do so you don't lose it next time?",
-  next: { href: '../build/index.html', text: 'Next sim: Build a Computer' }
+  next: { href: '../sim_build_a_computer/index.html', text: 'Next sim: Build a Computer' }
 });

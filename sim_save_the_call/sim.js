@@ -3,7 +3,7 @@ const M = CallModel, C = { call: '#1D6FD8', game: '#E07A10', bad: '#D5301C', ink
 const FONT = "'Atkinson Hyperlegible',system-ui,sans-serif";
 let m = M.create(), setupAt = m.t, skip = 0, worst = null, staleSum = 0, staleN = 0, tries = [], troubleAt = null, badFor = 0, sayAt = -9;
 const pic = src => { const i = new Image(); i.src = src; return i; };
-const gpu = pic('../assets/gpu_face.webp'), routerPic = pic('../assets/router.jpg');
+const gpu = pic('../shared/photos/gpu_face.webp'), routerPic = pic('../shared/photos/router.jpg');
 
 /* ---------- The friend's camera: a real moving picture, drawn for any moment t ---------- */
 const VW = 720, VH = 420, room = document.createElement('canvas');

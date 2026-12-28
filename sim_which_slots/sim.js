@@ -22,7 +22,7 @@
   });
   sticks.forEach(s => {
     s.home = document.createElement('div'); s.home.className = 'home'; s.home.innerHTML = `<i></i><b>${s.gb} GB</b>`; tray.append(s.home);
-    const b = s.el = document.createElement('button'); b.className = 'stick'; b.innerHTML = '<div class="turn"><img src="../assets/ram.webp" alt="" draggable="false"><div class="rim"></div></div>'; layer.append(b);
+    const b = s.el = document.createElement('button'); b.className = 'stick'; b.innerHTML = '<div class="turn"><img src="../shared/photos/ram.webp" alt="" draggable="false"><div class="rim"></div></div>'; layer.append(b);
     b.addEventListener('pointerdown', e => grab(e, s));
     b.addEventListener('click', e => { if (e.detail === 0) stickTap(s); });      // keyboard; pointers are handled in grab()
   });
