@@ -27,6 +27,10 @@ Open [now.js](now.js), press the pencil, change the last line, and commit.
 
 A link can also choose for itself, whatever `now.js` says: add `?w=2` for Workshop 2, or `?w=all` for every workshop.
 
+## Visit counts
+
+The online copy counts visits to each page with [GoatCounter](https://www.goatcounter.com), without cookies. The code is in `shared/counter.js`. Delete that file to stop counting.
+
 ## What is where
 
 - `index.html`: the home page
