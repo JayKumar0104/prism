@@ -134,7 +134,7 @@ function draw(dt) {
   const fs = small ? 16 : 22, ly = (L.paste + 3.2) * s;
   g.strokeStyle = 'rgba(237,242,245,.6)'; g.lineWidth = 1.5;
   g.beginPath(); g.moveTo((L.lx1 + .3) * s, (L.paste + .5) * s); g.lineTo((L.lx1 + 2.6) * s, ly); g.moveTo((L.cx0 - .4) * s, (L.chip + 1) * s); g.lineTo((L.cx0 - 8) * s, ly); g.stroke();
-  text(g, m.paste ? 'Thermal paste' : 'No paste', (L.lx1 + 3.2) * s, ly + 1, 'left', fs); text(g, 'Chip', (L.cx0 - 8.6) * s, ly + 1, 'right', fs);
+  g.font = `700 ${fs}px 'Atkinson Hyperlegible',system-ui,sans-serif`; const pt = m.paste ? 'Thermal paste' : 'No paste'; text(g, pt, Math.min((L.lx1 + 3.2) * s, cw - g.measureText(pt).width - 6), ly + 1, 'left', fs); text(g, 'Chip', (L.cx0 - 8.6) * s, ly + 1, 'right', fs);
   if (looseAt) text(g, 'Not touching the base', Math.max(84, Math.min(cw - 84, (looseAt[0] + .5) * s)), Math.max(8 * s, (looseAt[1] - 2) * s), 'center', fs);
   ghost(g, s);
 }

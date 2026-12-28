@@ -2,7 +2,7 @@
 // Upgrades belong to later steps. They would change the speed this step is about.
 const plain = S => S.ai !== 'big' ? 'Set AI to Big, 40 GB for this step.' : S.memory !== 'normal' || S.math !== 'normal' ? 'Set Memory speed and Math speed to Normal for this step.' : '';
 // For the arrow.
-const pad = re => [...document.querySelectorAll('#pads button')].find(b => re.test(b.getAttribute('aria-label'))), opt = (f, n) => `#${f} label:nth-of-type(${n})`, ASK = S => S.told ? null : S.asking ? ['#cv', 'Watch where the numbers come from', 'look'] : ['#go', 'Press Ask to test it'];
+const pad = re => [...document.querySelectorAll('#pads button')].find(b => re.test(b.getAttribute('aria-label'))), opt = (f, n) => `#${f} label:nth-of-type(${n})`, ASK = S => S.told ? null : S.asking ? ['#cv', 'Watch where the numbers come from', 'look', 'low'] : ['#go', 'Press Ask to test it'];
 const big = S => S.ai !== 'big' ? [opt('ai', 2), 'Set this to the big AI'] : null, slowBoth = S => S.memory !== 'normal' ? [opt('memory', 1), 'Set this back to Normal'] : S.math !== 'normal' ? [opt('math', 1), 'Set this back to Normal'] : null, more = S => S.over ? [pad(/^Empty/), 'Add more memory here'] : null;
 Guide({
   mission: 'Get the big AI answering at 20 words a second or more, for as few coins as you can.',

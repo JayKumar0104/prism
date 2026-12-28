@@ -9,10 +9,10 @@
   // ---- layout: memory chips in a row, a road down to the math part, ordinary RAM to the right ----
   function lay() {
     const v = W < 520, pad = v ? 8 : 16, ramW = Math.round(W * (v ? .27 : .24)), cardW = W - ramW - (v ? 14 : 34);
-    const top = v ? 30 : 96, cols = 3, gap = v ? 6 : 12, cw = (cardW - pad * 2 - gap * (cols - 1)) / cols, avail = H - top, ch = Math.min(avail * .235, v ? 66 : 92);
+    const low = !v && H < 380, top = v ? 30 : low ? 60 : 96, cols = 3, gap = v ? 6 : 12, cw = (cardW - pad * 2 - gap * (cols - 1)) / cols, avail = H - top, mh = Math.max(v ? 88 : low ? 88 : 116, avail * .29), ch = Math.min(avail * .235, v ? 66 : 92, (avail - mh - gap - (v ? 16 : 28)) / 2);
     const chips = Array.from({ length: S.chips }, (_, i) => ({ x: pad + (i % cols) * (cw + gap), y: top + 10 + Math.floor(i / cols) * (ch + gap), w: cw, h: ch }));
-    const y1 = chips[3].y + ch, my = H - Math.max(v ? 88 : 116, avail * .29), roadY = y1 + (v ? 6 : 10);
-    G = { v, pad, cardW, top, chips, cw, ch, ram: { x: W - ramW, y: top, w: ramW, h: H - top - (v ? 0 : 0) }, road: { y0: roadY, y1: my, x: cardW / 2 }, math: { x: pad, y: my, w: cardW - pad * 2, h: H - my - pad } };
+    const y1 = chips[3].y + ch, my = H - mh, roadY = y1 + (v ? 6 : 10);
+    G = { v, low, pad, cardW, top, chips, cw, ch, ram: { x: W - ramW, y: top, w: ramW, h: H - top - (v ? 0 : 0) }, road: { y0: roadY, y1: my, x: cardW / 2 }, math: { x: pad, y: my, w: cardW - pad * 2, h: H - my - pad } };
     pads.innerHTML = ''; chips.forEach((c, i) => { const b = document.createElement('button'); b.style.cssText = `left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px`; b.onclick = () => setChips(i < cfg.chips ? Math.max(1, i === cfg.chips - 1 ? i : i + 1) : i + 1); pads.append(b); }); names();
   }
   const names = () => [...pads.children].forEach((b, i) => b.setAttribute('aria-label', i < cfg.chips ? (i === cfg.chips - 1 && i ? `Memory chip ${i + 1}. Take it off` : `Memory chip ${i + 1}`) : `Empty place ${i + 1}. Add memory up to here`));
@@ -24,8 +24,8 @@
     if (!G) return; const g = cv.getContext('2d'), sp = Model.split(cfg), f = G.v ? 14 : 16; g.clearRect(0, 0, W, H);
     const text = (t, x, y, c = '#EDF2F5', a = 'left', b = 700, s = f) => { g.font = `${b} ${s}px 'Atkinson Hyperlegible',sans-serif`; g.fillStyle = c; g.textAlign = a; g.textBaseline = 'alphabetic'; g.fillText(t, x, y); };
     // the card: its photo, then a look inside
-    if (!G.v && card.naturalWidth) g.drawImage(card, 0, 0, 180, 180 * card.naturalHeight / card.naturalWidth);
-    const lx = G.v ? 2 : 192, ly = G.v ? 20 : 58; text('Inside the graphics card', lx, ly, '#1B1D21', 'left', 700, G.v ? 15 : 19);
+    const pw = G.v || G.cardW < 500 || !card.naturalWidth ? 0 : G.low ? 54 * card.naturalWidth / card.naturalHeight : 180; if (pw) g.drawImage(card, 0, 0, pw, pw * card.naturalHeight / card.naturalWidth);
+    const lx = G.v ? 2 : pw ? pw + 12 : 4, ly = G.v ? 20 : G.low ? 24 : 58; text('Inside the graphics card', lx, ly, '#1B1D21', 'left', 700, G.v ? 15 : 19);
     text(`${Model.price(cfg)} coin${Model.price(cfg) === 1 ? '' : 's'}`, G.cardW, ly, '#1B1D21', 'right', 700, G.v ? 15 : 19);
     if (!G.v) text(`Room for ${cfg.chips * S.chip} GB. Tap a space to add more.`, lx, ly + 24, '#3E4852', 'left', 400, 16);
     g.fillStyle = '#1E2730'; g.beginPath(); g.roundRect(0, G.top, G.cardW, H - G.top, 10); g.fill();

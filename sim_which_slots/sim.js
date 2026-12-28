@@ -41,7 +41,7 @@
   function fit() {
     const v = narrow(), root = document.documentElement.style;
     if (v) { const w = Math.min(stage.clientWidth * .56, 300), h = w * 345 / 279; stage.style.setProperty('--bh', h + 'px'); stage.style.setProperty('--sh', Math.min(190, innerWidth * .31) + 'px'); }
-    else stage.style.setProperty('--bh', Math.min(stage.clientHeight - 26, stage.clientWidth * .40 * 345 / 279) + 'px');
+    else stage.style.setProperty('--bh', Math.min(stage.clientHeight - 26, (stage.clientHeight - 14 - 58) * 345 / (321 - VY), stage.clientWidth * .40 * 345 / 279) + 'px'); // the slot buttons hang below the board, so leave room for them
     const st = stage.getBoundingClientRect(), r = board.getBoundingClientRect(); U = r.height / 345; box = { x: r.x - st.x, y: r.y - st.y, w: r.width, h: r.height };
     if (v) stage.style.setProperty('--hh', Math.min(box.h - 24, Math.min(60, (stage.clientWidth - 24 - box.w - 24) / 3) * RH / RW) + 'px');
     const mid = (408.4 - VX) * U, top = (321 - VY) * U, pitch = 49, x0 = Math.min(mid, r.width - 2 * pitch + 4 + (v ? 6 : 0)); let d = '';
@@ -84,8 +84,9 @@
     if (u < 348 || u > 500 || v < -10 || v > 400) return null;
     return SLOTS.slice().sort((a, b) => Math.abs(SLOT[a] - u) - Math.abs(SLOT[b] - u))[0];
   }
+  let holding = false; // one stick in the hand at a time, even with two fingers
   function grab(e, s) {
-    if (e.button) return; e.preventDefault(); s.el.focus({ preventScroll: true });
+    if (e.button) return; if (holding) return e.preventDefault(); holding = true; e.preventDefault(); s.el.focus({ preventScroll: true });
     const st = stage.getBoundingClientRect(), sx = e.clientX, sy = e.clientY; let moved = false, over = null, gone = [];
     try { s.el.setPointerCapture(e.pointerId); } catch (_) {}
     const go = ev => {
@@ -96,9 +97,10 @@
       if (over) { const [ax, ay] = slotXY(over); place(s, ax, ay + Math.max(-26, Math.min(26, (y - ay) * .18)) - 6, 0, 1.13, true); } else place(s, x, y, 0, narrow() ? .62 : .72, false);
     };
     const end = ev => {
+      holding = false;
       s.el.removeEventListener('pointermove', go); s.el.removeEventListener('pointerup', end); s.el.removeEventListener('pointercancel', end); s.el.classList.remove('held');
       if (!moved) { if (ev.type === 'pointerup') { if (s.slot) { const k = near(ev.clientX - st.x, ev.clientY - st.y); if (picked && k) slotTap(k); else stickTap(s); } else stickTap(s); } return; }
-      const to = ev.type === 'pointerup' ? over : s.from; if (!to) for (const [o, k] of gone) o.slot = k;
+      const to = ev.type === 'pointerup' ? over : s.from; if (!to) for (const [o, k] of gone) if (!inSlot(k)) o.slot = k;
       move(s, to, gone.length > 0);
     };
     s.el.addEventListener('pointermove', go); s.el.addEventListener('pointerup', end); s.el.addEventListener('pointercancel', end);

@@ -52,7 +52,8 @@ function Guide(o) {
         act = (hint < s.hints.length && !ask ? `<button class="b" data-a="hint">${hint ? 'Another hint' : 'Hint'}</button>` : '') + '<button class="plain" data-a="next">Skip</button>';
       }
     }
-    box.innerHTML = `<div class="in"><div class="where">${where}</div><div class="txt" aria-live="polite">${txt}</div><div class="act">${act}<button class="plain" data-a="hide">Hide steps</button></div></div>`; size();
+    const reading = document.activeElement && document.activeElement.className === 'txt'; // keep a keyboard user's place when the words change
+    box.innerHTML = `<div class="in"><div class="where">${where}</div><div class="txt" aria-live="polite">${txt}</div><div class="act">${act}<button class="plain" data-a="hide">Hide steps</button></div></div>`; if (reading) { const t = box.querySelector('.txt'); t.tabIndex = -1; t.focus({ preventScroll: true }); } size();
   }
   // The strip only grows during a step, so the sim doesn't jump under a student's finger when a message appears.
   let last = 0, wide = 0; function size() { if (off || wide !== innerWidth) { wide = innerWidth; box.style.minHeight = ''; } else box.style.minHeight = Math.max(parseFloat(box.style.minHeight) || 0, box.offsetHeight) + 'px'; const h = box.offsetHeight; if (h !== last) { last = h; document.documentElement.style.setProperty('--gh', h + 'px'); dispatchEvent(new Event('resize')); } }
@@ -63,7 +64,8 @@ function Guide(o) {
     else if (a === 'next') { if (at >= 0 && !done) got.add(at); const n = at < 0 ? 0 : nextUp(); go(n === undefined || (!done && o.steps[n].opt && !o.steps[at].opt) ? o.steps.length : n); } else if (a === 'end') go(o.steps.length); else if (a === 'ext') go(ext()); else if (a === 'see') o.steps[at].show.open(); else if (a === 'back') go(at - 1); else if (a === 'hint') { hint++; draw(); } else if (a === 'hide') { off = true; kept(true); draw(); } else if (a === 'show') { off = false; kept(false); draw(); }
     if ((a === 'next' || a === 'back' || a === 'end' || a === 'ext') && box.getBoundingClientRect().top < 0) scrollTo({ top: 0, behavior: 'auto' }); // the next question is at the top
     if (a === 'next' || a === 'back' || a === 'ext' || b.dataset.g) poll();
-    const f = box.querySelector('.next, .act button'); if (f && a !== 'hint') f.focus({ preventScroll: true });
+    // Never land on Skip: pressing Enter twice would skip the step.
+    const f = box.querySelector('.next') || (a === 'hide' ? box.querySelector('button') : box.querySelector('.txt')); if (f && a !== 'hint') { if (f.className === 'txt') f.tabIndex = -1; f.focus({ preventScroll: true }); }
   }
   function poll() {
     const g = document.getElementById('guide'); if (g && g !== box) { box = g; box.setAttribute('aria-label', 'Steps'); box.addEventListener('click', click); new ResizeObserver(size).observe(box); draw(); }
@@ -76,7 +78,7 @@ function Guide(o) {
       if (x.fits(S, m2, all)) armed.add(i); if (!armed.has(i)) return;
       if (!done && at >= 0 && i > at && o.steps[at].passed && nextUp() === i) { got.add(at); return go(i); }
       if (x.near) x.near(S, m2, all); if (x.track) x.track(S, m2, all);
-      if (x.done(S, m2, all)) { got.add(i); fin.add(i); early[i] = val(x.found, S, m2, all); note(`That's also ${x.opt ? `optional extension ${i + 1 - need}` : `step ${i + 1}`}. It's ticked off for when you get there.`); }
+      if (x.done(S, m2, all)) { got.add(i); fin.add(i); early[i] = val(x.found, S, m2, all); note(`That's also ${x.opt ? o.steps.length - need > 1 ? `optional extension ${i + 1 - need}` : 'the optional extension' : `step ${i + 1}`}. It's ticked off for when you get there.`); }
     });
     const s = o.steps[at]; if (!s || done) { if (Date.now() - since > 2500 || at < 0) acted = false; return; }
     if (acted && guess === null) shut = true; acted = false;
@@ -139,7 +141,7 @@ function Guide(o) {
     const p = 5; ring.style.cssText = `left:${Math.max(3, u.l - p)}px;top:${Math.max(3, u.t - p)}px;width:${Math.min(W - 3, u.r + p) - Math.max(3, u.l - p)}px;height:${Math.min(H - 3, u.b + p) - Math.max(3, u.t - p)}px`;
     if (seen !== t[1]) { seen = t[1]; tip.style.animation = 'none'; void tip.offsetWidth; tip.style.animation = ''; }
     // The words are already the big line at the top. On a phone, a box to watch or a row of guesses doesn't need them twice.
-    const small = W < 700, bare = (kind === 'look' && small && edge > 60) || (kind === 'guess' && small) || (kind === 'strip' && done); tip.style.visibility = bare ? 'hidden' : ''; if (bare) return;
+    const small = W < 700, bare = (kind === 'look' && (small || t[3] === 'low') && edge > 60) || (kind === 'guess' && small) || (kind === 'strip' && done); tip.style.visibility = bare ? 'hidden' : ''; if (bare) return;
     const key = [t[1], u.l, u.t, u.r, u.b, W, H, edge].map(x => typeof x === 'number' ? Math.round(x / 6) : x).join();
     const top = kind === 'strip' || kind === 'guess' ? 0 : Math.max(0, edge);
     // The point of the arrow has to land on the thing itself. If no place allows that, only the outline shows.

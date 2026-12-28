@@ -43,3 +43,5 @@
 
 /* One thing at a time: the first screen shows everything, then a control stays hidden until the step that uses it, as long as it's still at its normal setting. Hide steps shows everything. */
 html[data-step="1"]:has(#job label:first-of-type input:checked) #job,html[data-step="2"]:has(#job label:first-of-type input:checked) #job,html[data-step="3"]:has(#job label:first-of-type input:checked) #job{visibility:hidden}
+/* The key gets its own line where the card is narrow. */
+@media(max-width:1100px){.clock{row-gap:6px}.clock .key{grid-column:1/4;grid-row:3;justify-self:start}}

@@ -69,3 +69,6 @@
 #guide.opt{background:#E9E1FA;border-color:#B7A3E0}#guide.opt .where,#guide.opt .where em{color:#4B2E8C}#guide.opt .goal{color:#463C5E}
 /* Room between the goal and the outline around the answers. */
 @media(min-width:821px){#guide .pick{margin-top:14px}}
+#guide .txt:focus{outline:none}
+/* A tablet or a zoomed-in page: the last question gets the full width, with its buttons under it. */
+@media(min-width:821px) and (max-width:1100px){html[data-step="end"] #guide .in{flex-wrap:wrap}html[data-step="end"] #guide .txt{flex:1 1 60%}html[data-step="end"] #guide .act{flex:1 1 100%;justify-content:flex-end}}
