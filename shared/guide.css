@@ -72,3 +72,16 @@
 #guide .txt:focus{outline:none}
 /* A tablet or a zoomed-in page: the last question gets the full width, with its buttons under it. */
 @media(min-width:821px) and (max-width:1100px){html[data-step="end"] #guide .in{flex-wrap:wrap}html[data-step="end"] #guide .txt{flex:1 1 60%}html[data-step="end"] #guide .act{flex:1 1 100%;justify-content:flex-end}}
+
+/* One color for each workshop: the background, its grid lines, and the title bar with the main button. */
+html[data-w="1"]{--bench:#B5E1FB;--grid:#9BD3F4;--main:#1656B8}
+html[data-w="2"]{--bench:#DCCFFF;--grid:#C9B7FB;--main:#5B35B8}
+html[data-w="3"]{--bench:#B9EFD6;--grid:#9CE2C1;--main:#0B6E55}
+html[data-w="4"]{--bench:#FFDDB8;--grid:#FFCB95;--main:#B8401A}
+html[data-w="5"]{--bench:#ACECEE;--grid:#8FDFE2;--main:#0A6A78}
+html[data-w="6"]{--bench:#FFD0E0;--grid:#FCB8CF;--main:#A82661}
+html[data-w] body{background-color:var(--bench)}html[data-w] main:not(.app):not(.stage){background-color:var(--bench)!important}
+html[data-w] header{background:var(--main)!important;border-color:var(--main)!important}html[data-w] header,html[data-w] header :is(a,h1,p,span,div,b){color:#fff!important}html[data-w] header :is(button,label),html[data-w] header :is(button,label) *{color:#1B1D21!important}html[data-w] header :focus-visible{outline-color:#fff}
+html[data-w] .btn.go{background:var(--main);border-color:var(--main);color:#fff}html[data-w] .btn.go:hover{background:color-mix(in srgb,var(--main) 85%,#000)}
+/* A soft yellow for the steps. */
+#guide:not(.off):not(.opt){background:#FFF3C4;border-color:#E6D08A}#turn{background:#FFF3C4}
