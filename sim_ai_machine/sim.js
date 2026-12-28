@@ -45,12 +45,13 @@
     // leftovers in ordinary RAM
     const r = G.ram; g.globalAlpha = sp.over ? 1 : .45;
     if (stick.naturalWidth) { g.save(); g.translate(r.x + r.w / 2, r.y + (G.v ? 12 : 22)); g.rotate(Math.PI / 2); const hh = r.w, ww = hh * stick.naturalWidth / stick.naturalHeight; g.drawImage(stick, -ww / 2, -hh / 2, ww, hh); g.restore(); }
-    const cy = r.y + (G.v ? 40 : 66); text(G.v ? "PC's RAM" : "Computer's RAM", r.x + (G.v ? 0 : 4), cy, '#1B1D21', 'left', 700, G.v ? 13.5 : 16); text(sp.over ? `${sp.over} GB didn't fit` : 'Not needed', r.x + (G.v ? 0 : 4), cy + (G.v ? 17 : 22), '#1B1D21', 'left', 400, G.v ? 14 : 16);
+    const cy = r.y + (G.v ? 40 : 66); text(G.v || r.w < 130 ? "PC's RAM" : "Computer's RAM", r.x + (G.v ? 0 : 4), cy, '#1B1D21', 'left', 700, G.v ? 13.5 : 16); text(sp.over ? `${sp.over} GB didn't fit` : 'Not needed', r.x + (G.v ? 0 : 4), cy + (G.v ? 17 : 22), '#1B1D21', 'left', 400, G.v ? 14 : 16);
     g.globalAlpha = 1;
     if (sp.over) {
       const last = overCell(sp.over - 1), first = overCell(0); g.fillStyle = '#0B0F13'; g.fillRect(r.x + 3, first.y - 5, r.w - 6, last.y + last.h - first.y + 10);
       for (let i = 0; i < sp.over; i++) block(g, overCell(i), sp.onCard + i, at >= sp.onCard + i && at < sp.onCard + i + 1);
-      const y = M.y + M.h * .62, x = r.x + r.w / 2, y0 = last.y + last.h + 5; G.slow = { x, y, y0, end: M.x + M.w }; g.strokeStyle = '#1E2730'; g.lineWidth = 7; g.beginPath(); g.moveTo(x, y0); g.lineTo(x, y); g.lineTo(G.cardW - 2, y); g.stroke(); g.strokeStyle = '#3A4854'; g.beginPath(); g.moveTo(G.cardW, y); g.lineTo(M.x + M.w, y); g.stroke();
+      const y = M.y + M.h * .62, under = last.y + last.h + 5, side = y < under + 8, x = side ? r.x + 3 : r.x + r.w / 2, y0 = side ? y : under; // in a short window the wire leaves from the side, so it never crosses the numbers
+      G.slow = { x, y, y0, end: M.x + M.w }; g.strokeStyle = '#1E2730'; g.lineWidth = 7; g.beginPath(); g.moveTo(x, y0); g.lineTo(x, y); g.lineTo(G.cardW - 2, y); g.stroke(); g.strokeStyle = '#3A4854'; g.beginPath(); g.moveTo(G.cardW, y); g.lineTo(M.x + M.w, y); g.stroke();
     }
     g.fillStyle = BLUE; const q = G.v ? 6 : 8;
     for (const d of dots) { let x, y; if (d.k === 'memory') { x = G.road.x + d.o * (rw - q); y = G.road.y0 + d.t * (G.road.y1 - G.road.y0); } else if (G.slow) { const a = G.slow.y - G.slow.y0, b = G.slow.x - G.slow.end, s = d.t * (a + b); x = G.slow.x - Math.max(0, s - a); y = G.slow.y0 + Math.min(a, s); } else continue; g.fillRect(x - q / 2, y - q / 2, q, q); }
